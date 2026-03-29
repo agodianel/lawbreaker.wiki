@@ -1,6 +1,6 @@
 # LLM Connectors
 
-LawBreaker supports 4 LLM connectors out of the box. All connectors implement the `BaseConnector` interface.
+LawBreaker supports 6 LLM connectors out of the box. All connectors implement the `BaseConnector` interface.
 
 ## OpenAI
 
@@ -37,6 +37,18 @@ connector = HuggingFaceConnector(model="meta-llama/Llama-3.1-8B-Instruct")
 **Requirements**: Set `HF_TOKEN` environment variable (free tier works).
 
 **Supported models**: Any model available via the HuggingFace Inference API.
+
+## Google Gemini
+
+```python
+from lawbreaker.connectors.gemini_connector import GeminiConnector
+
+connector = GeminiConnector(model="gemini-2.0-flash")
+```
+
+**Requirements**: Set `GEMINI_API_KEY` environment variable.
+
+**Supported models**: Any model available via the Google GenAI SDK (gemini-2.0-flash, gemini-2.5-pro, gemini-1.5-pro, etc.).
 
 ## Ollama (Local)
 

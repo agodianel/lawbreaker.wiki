@@ -21,11 +21,12 @@ lawbreaker run --model <MODEL> --connector <CONNECTOR> [OPTIONS]
 | Option | Description | Default |
 |--------|-------------|---------|
 | `--model` | Model name/ID | *required* |
-| `--connector` | Connector type: `openai`, `anthropic`, `huggingface`, `ollama` | *required* |
+| `--connector` | Connector type: `openai`, `anthropic`, `huggingface`, `ollama`, `gemini` | *required* |
 | `--questions` | Number of questions to generate | `10` |
 | `--seed` | Random seed for reproducibility | `None` |
 | `--difficulty` | Difficulty level: `easy`, `medium`, `hard` | `medium` |
 | `--output` | Output file path for JSON results | `None` |
+| `--delay` | Seconds between API calls (rate-limit avoidance) | `0.0` |
 | `--push` | Push results to HuggingFace leaderboard | `False` |
 
 **Examples**:
@@ -34,7 +35,7 @@ lawbreaker run --model <MODEL> --connector <CONNECTOR> [OPTIONS]
 lawbreaker run --model gpt-4o --connector openai --questions 20
 
 # Reproducible run with output
-lawbreaker run --model gpt-4o --connector openai --questions 50 --seed 42 --output results.json
+lawbreaker run --model gpt-4o --connector openai --questions 50 --seed 42 --output results/openai/gpt-4o.json
 
 # Push to leaderboard
 export HF_TOKEN="hf_..."
@@ -83,12 +84,52 @@ lawbreaker example --law ohm --trap anchoring_bias
 lawbreaker example --law ideal_gas --difficulty hard
 ```
 
+### `lawbreaker models`
+
+Discover available HuggingFace inference models for benchmarking.
+
+```bash
+lawbreaker models
+```
+
+Queries the HuggingFace Hub for warm text-generation models from canonical organizations (Meta, Qwen, Mistral, DeepSeek, Google, etc.), filtering for instruct/chat models.
+
+### `lawbreaker run-all`
+
+Run the benchmark against ALL discovered HuggingFace inference models.
+
+```bash
+lawbreaker run-all [OPTIONS]
+```
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--questions` | Number of questions per law | `5` |
+| `--output-dir` | Base directory for result files | `results` |
+| `--seed` | Random seed for reproducibility | `42` |
+| `--laws` | Comma-separated law names | all |
+| `--delay` | Seconds between API calls | `5.0` |
+| `--connector` | Connector type for output directory | `huggingface` |
+| `--push` | Push results to HuggingFace leaderboard | `False` |
+
+**Examples**:
+```bash
+# Run all models with default settings
+lawbreaker run-all
+
+# Custom output and delay
+lawbreaker run-all --questions 10 --delay 3 --output-dir my_results
+```
+
+Results are saved to `results/<connector>/` with per-model JSON files and a combined `_leaderboard.json`.
+
 ## Environment Variables
 
 | Variable | Used By | Description |
 |----------|---------|-------------|
 | `OPENAI_API_KEY` | OpenAI connector | OpenAI API key |
 | `ANTHROPIC_API_KEY` | Anthropic connector | Anthropic API key |
+| `GEMINI_API_KEY` | Gemini connector | Google Gemini API key |
 | `HF_TOKEN` | HuggingFace connector + leaderboard push | HuggingFace token |
 
 ## Exit Codes
