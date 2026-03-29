@@ -4,7 +4,7 @@ Welcome to the **LawBreaker** wiki — the Physics Adversarial Benchmark for LLM
 
 ## What is LawBreaker?
 
-LawBreaker generates adversarial physics questions that exploit known LLM weaknesses, then grades answers using **symbolic math** (sympy + pint) — no LLM-as-judge, no human review, zero GPU required.
+LawBreaker generates adversarial physics questions that exploit known LLM weaknesses, then grades answers using **symbolic math** (sympy + pint) — no LLM-as-judge, no human review, zero GPU required. It auto-discovers the latest models from OpenAI, Anthropic, Gemini, and HuggingFace APIs.
 
 ## 📖 Pages
 

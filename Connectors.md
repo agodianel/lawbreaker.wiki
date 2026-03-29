@@ -1,6 +1,6 @@
 # LLM Connectors
 
-LawBreaker supports 6 LLM connectors out of the box. All connectors implement the `BaseConnector` interface.
+LawBreaker supports 6 LLM connectors out of the box. All connectors implement the `BaseConnector` interface. Four providers support **automatic model discovery** via `discover_models()`.
 
 ## OpenAI
 
@@ -14,6 +14,13 @@ connector = OpenAIConnector(model="gpt-4o")
 
 **Supported models**: Any model available via the OpenAI Chat Completions API (gpt-4o, gpt-4-turbo, gpt-3.5-turbo, etc.).
 
+**Auto-discovery**:
+```python
+# Discover the 2 most recent GPT chat models (sorted by creation date)
+models = OpenAIConnector.discover_models(api_key="sk-...", limit=2)
+# Uses OPENAI_API_KEY env var if api_key is omitted
+```
+
 ## Anthropic
 
 ```python
@@ -25,6 +32,31 @@ connector = AnthropicConnector(model="claude-sonnet-4-20250514")
 **Requirements**: Set `ANTHROPIC_API_KEY` environment variable.
 
 **Supported models**: Any model available via the Anthropic Messages API (claude-sonnet-4-20250514, claude-3-haiku, etc.).
+
+**Auto-discovery**:
+```python
+# Discover the 2 most recent Claude models (sorted by created_at)
+models = AnthropicConnector.discover_models(api_key="sk-ant-...", limit=2)
+# Uses ANTHROPIC_API_KEY env var if api_key is omitted
+```
+
+## Google Gemini
+
+```python
+from lawbreaker.connectors.gemini_connector import GeminiConnector
+
+connector = GeminiConnector(model="gemini-2.0-flash")
+```
+
+**Requirements**: Set `GEMINI_API_KEY` environment variable.
+
+**Supported models**: Any model available via the Google GenAI SDK (gemini-2.0-flash, gemini-2.5-pro, gemini-1.5-pro, etc.).
+
+**Auto-discovery**:
+```python
+# Discover the 2 most recent Gemini major versions
+models = GeminiConnector.discover_models(recent_only=True)
+```
 
 ## HuggingFace
 
@@ -38,17 +70,11 @@ connector = HuggingFaceConnector(model="meta-llama/Llama-3.1-8B-Instruct")
 
 **Supported models**: Any model available via the HuggingFace Inference API.
 
-## Google Gemini
-
+**Auto-discovery**:
 ```python
-from lawbreaker.connectors.gemini_connector import GeminiConnector
-
-connector = GeminiConnector(model="gemini-2.0-flash")
+# Discover all warm HuggingFace inference models
+models = HuggingFaceConnector.discover_models()
 ```
-
-**Requirements**: Set `GEMINI_API_KEY` environment variable.
-
-**Supported models**: Any model available via the Google GenAI SDK (gemini-2.0-flash, gemini-2.5-pro, gemini-1.5-pro, etc.).
 
 ## Ollama (Local)
 

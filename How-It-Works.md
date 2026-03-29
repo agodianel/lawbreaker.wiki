@@ -35,7 +35,8 @@ Each law is a Python class that:
 Thin wrappers around LLM APIs that:
 - Accept a physics question as text
 - Return the model's answer as a string
-- Support OpenAI, Anthropic, HuggingFace, and Ollama
+- Support OpenAI, Anthropic, Google Gemini, HuggingFace, and Ollama
+- Provide `discover_models()` to auto-discover the latest available models from each provider's API (OpenAI, Anthropic, Gemini, HuggingFace)
 
 ### Verifier (`lawbreaker/core/verifier.py`)
 The grading engine that:
@@ -58,3 +59,4 @@ The orchestrator that:
 3. **Symbolic grading** — No subjective evaluation. Math is the judge.
 4. **Adversarial by design** — Every question has a trap that exploits known LLM weaknesses.
 5. **Zero GPU** — Runs on any machine, grades without GPU.
+6. **Auto-discovery** — Automatically finds the latest models from each provider’s API.
