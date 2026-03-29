@@ -40,10 +40,13 @@ Thin wrappers around LLM APIs that:
 
 ### Verifier (`lawbreaker/core/verifier.py`)
 The grading engine that:
-- Parses numeric answers from model responses
-- Compares against the correct answer with configurable tolerance
-- Uses symbolic math (sympy) for exact verification
-- Handles unit conversions via pint
+- Extracts numeric answers using a **two-phase strategy**:
+  1. If the first line starts with a number, extracts from that line only (handles direct answers followed by second-guessing)
+  2. Otherwise, extracts the **last** number from the full response (LLMs show working before giving the final answer)
+- Compares against the correct answer with configurable tolerance (default 1% relative error)
+- Handles scientific notation (`3.2e3`, `1.23×10^4`), comma-separated numbers (`345,085.3`), and approximate markers (`≈`, `~`)
+- Guards against overflow from extreme exponents
+- Uses pint for dimensional analysis and unit conversions
 
 ### Runner (`lawbreaker/runner.py`)
 The orchestrator that:

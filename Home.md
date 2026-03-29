@@ -6,6 +6,19 @@ Welcome to the **LawBreaker** wiki — the Physics Adversarial Benchmark for LLM
 
 LawBreaker generates adversarial physics questions that exploit known LLM weaknesses, then grades answers using **symbolic math** (sympy + pint) — no LLM-as-judge, no human review, zero GPU required. It auto-discovers the latest models from OpenAI, Anthropic, Gemini, and HuggingFace APIs.
 
+### Latest Results (16 models, March 2026)
+
+| Model | Provider | Score |
+|-------|----------|-------|
+| gemini-3.1-flash-image-preview | Google | **83.5%** |
+| gemini-3.1-flash-lite-preview | Google | **72.9%** |
+| claude-sonnet-4-6 | Anthropic | **67.1%** |
+| claude-opus-4-6 | Anthropic | **62.9%** |
+| gpt-5.4-mini | OpenAI | **60.6%** |
+| gemini-2.5-flash-image | Google | **58.2%** |
+
+See the [README](https://github.com/agodianel/lawbreaker#-leaderboard) for the full 16-model leaderboard.
+
 ## 📖 Pages
 
 | Page | Description |
