@@ -5,7 +5,7 @@ LawBreaker provides a Click-based command-line interface.
 ## Installation
 
 ```bash
-pip install lawbreaker
+pip install -e ".[dev]"  # from cloned repo
 ```
 
 ## Commands
