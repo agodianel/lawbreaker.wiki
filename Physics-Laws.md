@@ -1,6 +1,6 @@
-# All 28 Physics Laws
+# All 34 Physics Laws
 
-LawBreaker includes 28 physics laws organized into 6 categories. Each law generates adversarial questions with at least 3 trap types.
+LawBreaker includes 34 physics laws organized into 7 categories: 28 single-law challenges and 6 multi-step combined chains. Each law generates adversarial questions with at least 3 trap types.
 
 ## Overview
 
@@ -35,6 +35,19 @@ LawBreaker includes 28 physics laws organized into 6 categories. Each law genera
 | 27 | **Specific Heat** | Q = mcΔT | Celsius vs Kelvin, gram/kg, anchoring |
 | 28 | **Gravitational PE** | U = mgh | Height units, g confusion, mass confusion |
 
+## 🔗 Multi-Step Combined Chains (6)
+
+These questions chain two physics laws together — the LLM must solve an intermediate step before reaching the final answer.
+
+| # | Chain | Steps | Key Traps |
+|---|-------|-------|-----------|
+| 29 | **Ohm → Power** | I=V/R → P=VI | kΩ/Ω confusion, wrong intermediate I, anchoring |
+| 30 | **Force → Kinetic Energy** | a=F/m → v=at → KE=½mv² | Forget ½, grams/kg, wrong intermediate v |
+| 31 | **PE → Speed** | mgh=½mv² → v=√(2gh) | Mass distractor (cancels), cm/m height, forget √ |
+| 32 | **Ohm → Kirchhoff Voltage** | I=V/(R₁+R₂) → V₂=IR₂ | kΩ/Ω, use single R for current, anchoring |
+| 33 | **Spring → Speed** | ½kx²=½mv² → v=x√(k/m) | cm/m compression, forget √, anchoring |
+| 34 | **Heat → Height** | Q=mcΔT → h=Q/(mg) | °C vs K confusion, grams/kg, anchoring |
+
 ## Categories
 
 ### ⚙️ Mechanics (9 laws)
@@ -54,6 +67,9 @@ Bernoulli's Equation
 
 ### 🌍 Gravitation (1 law)
 Newton's Gravitational Force
+
+### 🔗 Multi-Step Chains (6)
+Ohm → Power, Force → Kinetic Energy, PE → Speed, Ohm → Kirchhoff Voltage, Spring → Speed, Heat → Height
 
 ## Difficulty Levels
 

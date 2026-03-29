@@ -6,7 +6,7 @@ LawBreaker is a physics adversarial benchmark that **generates** trap questions 
 
 ```
 ┌──────────────┐     ┌───────────────┐     ┌──────────────┐
-│  28 Physics  │────▶│   Benchmark   │────▶│   LLM API    │
+│  34 Physics  │────▶│   Benchmark   │────▶│   LLM API    │
 │    Laws      │     │    Runner     │     │  Connector   │
 └──────────────┘     └───────┬───────┘     └──────┬───────┘
                              │                     │
@@ -29,6 +29,7 @@ Each law is a Python class that:
 - Defines parameter ranges for 3 difficulty levels (easy/medium/hard)
 - Implements `generate()` to produce a `Question` with embedded traps
 - Implements `verify()` to check answers using sympy/pint
+- **Combined chains** inherit the same interface — they just compute intermediate values before the final answer
 
 ### Connectors (`lawbreaker/connectors/`)
 Thin wrappers around LLM APIs that:

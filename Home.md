@@ -11,7 +11,7 @@ LawBreaker generates adversarial physics questions that exploit known LLM weakne
 | Page | Description |
 |------|-------------|
 | [How It Works](How-It-Works) | Architecture, design principles, and component overview |
-| [All 28 Physics Laws](Physics-Laws) | Complete reference of every physics law and its traps |
+| [All 34 Physics Laws](Physics-Laws) | Complete reference of every physics law, traps, and multi-step chains |
 | [Adding New Laws](Adding-Laws) | Step-by-step guide for contributing new physics laws |
 | [LLM Connectors](Connectors) | Reference for OpenAI, Anthropic, Google Gemini, HuggingFace, and Ollama |
 | [Trap Design Guide](Trap-Design) | How to design effective adversarial traps |

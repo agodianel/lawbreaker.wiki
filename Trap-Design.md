@@ -62,6 +62,35 @@ Irrelevant: color, height, purchase year
 Correct: F = ma = 5 × 3 = 15N
 ```
 
+### 5. Intermediate Anchoring (Multi-Step Chains)
+**What**: In a multi-step problem, suggest a wrong value for an intermediate result.
+
+**Why it works**: When LLMs must chain two laws together, anchoring to a wrong intermediate value cascades the error into the final answer.
+
+**Example**:
+```
+Q: "A 50Ω resistor is connected to a 12V supply. A student calculated
+    the current as 0.5A. Using the correct current, what is the power?"
+
+Wrong intermediate: I = 0.5A (anchor)
+Correct intermediate: I = 12/50 = 0.24A
+Correct final: P = 12 × 0.24 = 2.88W
+```
+
+### 6. Missing Square Root (Multi-Step Chains)
+**What**: Phrase the question so the LLM computes v² but reports it as v.
+
+**Why it works**: Energy conservation problems produce v² = 2gh, and LLMs often forget to take the final square root.
+
+**Example**:
+```
+Q: "A ball is dropped from 5m. The speed squared equals 2gh.
+    What is the final speed?"
+
+Wrong: v = 2 × 9.81 × 5 = 98.1 (forgot √)
+Correct: v = √98.1 = 9.9 m/s
+```
+
 ## Design Principles
 
 1. **Every trap must have one clearly correct answer** — verified by symbolic math.

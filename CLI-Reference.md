@@ -82,6 +82,9 @@ lawbreaker example --law ohm --trap anchoring_bias
 
 # Hard difficulty
 lawbreaker example --law ideal_gas --difficulty hard
+
+# Multi-step chain example
+lawbreaker example --law chain_ohm_power
 ```
 
 ### `lawbreaker models`

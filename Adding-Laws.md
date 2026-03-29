@@ -104,3 +104,17 @@ lawbreaker example --law your_law  # Should generate an example
 - [ ] Registered in `__init__.py`
 - [ ] Tests added and passing
 - [ ] PR opened with test evidence
+
+## Adding a Multi-Step Combined Chain
+
+Combined chains work the same way — they just chain two laws together. The LLM must solve an intermediate step to reach the final answer.
+
+Name your file `chain_<first>_<second>.py` and prefix the registry key with `chain_`.
+
+**Key design points**:
+- Create a helper `_compute()` method for intermediate values
+- The `correct_answer` is always the **final** result, not the intermediate
+- Add an `intermediate_anchoring` trap that suggests a wrong intermediate value
+- Add traps that target the chaining (e.g. missing √ when converting energy to speed)
+
+**Example chains**: `chain_ohm_power.py`, `chain_newton_ke.py`, `chain_pe_speed.py`, `chain_ohm_kvl.py`, `chain_spring_launch.py`, `chain_heat_height.py`
