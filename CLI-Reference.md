@@ -27,7 +27,7 @@ lawbreaker run --model <MODEL> --connector <CONNECTOR> [OPTIONS]
 | `--difficulty` | Difficulty level: `easy`, `medium`, `hard` | `medium` |
 | `--output` | Output file path for JSON results | `None` |
 | `--delay` | Seconds between API calls (rate-limit avoidance) | `0.0` |
-| `--push` | Push results to HuggingFace leaderboard | `False` |
+| `--push` | Push results to [HF Dataset](https://huggingface.co/datasets/diago01/llm-physics-law-breaker) | `False` |
 
 **Examples**:
 ```bash
@@ -110,7 +110,7 @@ lawbreaker run-all [OPTIONS]
 | `--laws` | Comma-separated law names | all |
 | `--delay` | Seconds between API calls | `5.0` |
 | `--connector` | Connector type for output directory | `huggingface` |
-| `--push` | Push results to HuggingFace leaderboard | `False` |
+| `--push` | Push results to [HF Dataset](https://huggingface.co/datasets/diago01/llm-physics-law-breaker) | `False` |
 
 **Examples**:
 ```bash
@@ -130,7 +130,7 @@ Results are saved to `results/<connector>/` with per-model JSON files and a comb
 | `OPENAI_API_KEY` | OpenAI connector | OpenAI API key |
 | `ANTHROPIC_API_KEY` | Anthropic connector | Anthropic API key |
 | `GEMINI_API_KEY` | Gemini connector | Google Gemini API key |
-| `HF_TOKEN` | HuggingFace connector + leaderboard push | HuggingFace token |
+| `HF_TOKEN` | HuggingFace connector + [leaderboard](https://huggingface.co/datasets/diago01/llm-physics-law-breaker) push | HuggingFace token |
 
 ## Exit Codes
 
